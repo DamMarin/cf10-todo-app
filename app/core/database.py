@@ -10,7 +10,7 @@ engine = create_engine(settings.database_url)
 SessionLocal = sessionmaker(engine, expire_on_commit=False)
 
 class Base(DeclarativeBase):
-    pass
+    """Base model for all models"""
 
 def get_session() -> Iterator[Session]:
     with SessionLocal() as session:
