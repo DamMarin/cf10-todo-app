@@ -3,7 +3,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env")
 
-    database_ur: str
+    database_url: str
 
     cors_origins: list[str] = ["http://localhost:5173"]
 
