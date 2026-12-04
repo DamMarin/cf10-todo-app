@@ -25,7 +25,7 @@ class TodoRepository:
 
     def update(self, todo: Todo, values: dict[str, Any]) -> Todo:
         for field, value in values.items():
-            setattr(self, field, value)
+            setattr(todo, field, value)
         self.session.commit()
         self.session.refresh(todo)
         return todo

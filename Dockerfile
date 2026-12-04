@@ -9,7 +9,7 @@ ENV UV_COMPILE_BYTECODE=1 \
     PATH="/code/.venv/bin:$PATH"
 
 COPY pyproject.toml uv.lock ./
-RUN uv sync --fozen --no-dev --no-istall-project
+RUN uv sync --frozen --no-dev --no-install-project
 
 COPY alembic.ini ./
 COPY alembic ./alembic

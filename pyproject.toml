@@ -1,5 +1,5 @@
 [project]
-name = "cf10-todo-add"
+name = "cf10-todo-app"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
