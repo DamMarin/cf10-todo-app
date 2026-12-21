@@ -33,6 +33,24 @@ def verify_token(token: Annotated[str, Depends(oauth2_scheme)]) -> dict[str, Any
         ) from error
 
 def get_current_user(claims: Annotated[dict[str, Any], Depends(verify_token)]) -> CurrentUser:
-    return CurrentUser(id=claims["sub"])
+    roles = claims.get("resource_access", {}).get("todo-app", {}).get("roles", [])
+    return CurrentUser(id=claims["sub"], permissions=roles)
 
 CurrentUserDep = Annotated[CurrentUser, Depends(get_current_user)]
+
+def require_view(user: CurrentUserDep) -> CurrentUser:
+    if not user.can("todos:view"):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN, detail="You are not allowed to view todos"
+        )
+    return user
+
+def require_manage(user: CurrentUserDep) -> CurrentUser:
+    if not user.can("todos:manage"):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN, detail="You are not allowed to change todos"
+        )
+    return user
+
+CanViewDep = Annotated[CurrentUser, Depends(require_view)]
+CanManageDep = Annotated[CurrentUser, Depends(require_manage)]
