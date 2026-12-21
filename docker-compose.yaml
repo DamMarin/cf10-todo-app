@@ -28,7 +28,7 @@ services:
     build: .
     environment:
       DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/postgres
-      CORS_ORIGINS: '["http://localhost:3000"]'
+      CORS_ORIGINS: '["http://localhost:3000", "http://localhost:5173"]'
       KEYCLOAK_CERTS_URL: http://keycloak:8080/realms/todo/protocol/openid-connect/certs
     ports:
       - "8000:8000"
