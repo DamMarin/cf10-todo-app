@@ -26,3 +26,7 @@ export type TodoEditFormProps = {
     onSave: (text: string) => Promise<Boolean>;
     onCancel: () => void;
 }
+
+export type TodoStatsProps = {
+    todos: Todo[]
+}
