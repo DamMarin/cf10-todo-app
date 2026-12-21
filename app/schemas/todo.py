@@ -19,5 +19,6 @@ class TodoRead(BaseModel):
     id: int
     text: str
     completed: bool
+    owner_id: str
     created_at: datetime
     updated_at: datetime
