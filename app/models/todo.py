@@ -11,6 +11,7 @@ class Todo(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     text: Mapped[str] = mapped_column(String(255))
     completed: Mapped[bool] = mapped_column(default=False)
+    owner_id: Mapped[str] = mapped_column(String(36))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=func.now())
     updated_at: Mapped[datetime] = mapped_column(

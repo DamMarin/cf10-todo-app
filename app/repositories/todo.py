@@ -14,6 +14,10 @@ class TodoRepository:
         query = select(Todo).order_by(Todo.id)
         return list(self.session.scalars(query))
 
+    def get_by_owner(self, owner_id: str) -> list[Todo]:
+        query = select(Todo).where(Todo.owner_id == owner_id).order_by(Todo.id)
+        return list(self.session.scalars(query))
+
     def get_by_id(self, todo_id: int) -> Todo | None:
         return self.session.get(Todo, todo_id)
 
@@ -34,6 +38,6 @@ class TodoRepository:
         self.session.delete(todo)
         self.session.commit()
 
-    def delete_all(self) -> None:
-        self.session.execute(delete(Todo))
+    def delete_by_owner(self, owner_id: str) -> None:
+        self.session.execute(delete(Todo).where(Todo.owner_id == owner_id))
         self.session.commit()

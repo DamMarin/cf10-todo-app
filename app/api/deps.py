@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_session
 from app.core.security import decode_token, oauth2_scheme
 from app.repositories.todo import TodoRepository
+from app.schemas.user import CurrentUser
 from app.services.todo import TodoService
 
 SessionDep = Annotated[Session, Depends(get_session)]
@@ -30,3 +31,8 @@ def verify_token(token: Annotated[str, Depends(oauth2_scheme)]) -> dict[str, Any
             detail="Invalid or expired token",
             headers={"WWW-Authenticate": "Bearer"},
         ) from error
+
+def get_current_user(claims: Annotated[dict[str, Any], Depends(verify_token)]) -> CurrentUser:
+    return CurrentUser(id=claims["sub"])
+
+CurrentUserDep = Annotated[CurrentUser, Depends(get_current_user)]

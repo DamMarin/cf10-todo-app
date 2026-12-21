@@ -1,34 +1,38 @@
 from app.models.todo import Todo
 from app.repositories.todo import TodoRepository
 from app.schemas.todo import TodoCreate, TodoUpdate
+from app.schemas.user import CurrentUser
 
 class TodoService:
     def __init__(self, repository: TodoRepository) -> None:
         self.repository = repository
 
-    def get_todos(self) -> list[Todo]:
-        return self.repository.get_all()
+    def get_todos(self, user: CurrentUser) -> list[Todo]:
+        return self.repository.get_by_owner(user.id)
 
-    def get_todo(self, todo_id: int) -> Todo | None:
-        return self.repository.get_by_id(todo_id)
+    def get_todo(self, todo_id: int, user: CurrentUser) -> Todo | None:
+        todo = self.repository.get_by_id(todo_id)
+        if todo is None or todo.owner_id != user.id:
+            return None
+        return todo
 
-    def create_todo(self, data: TodoCreate) -> Todo | None:
-        todo = Todo(text=data.text)
+    def create_todo(self, data: TodoCreate, user: CurrentUser) -> Todo | None:
+        todo = Todo(text=data.text, owner_id=user.id)
         return self.repository.create(todo)
 
-    def update_todo(self, todo_id: int, data: TodoUpdate) -> Todo | None:
-        todo = self.repository.get_by_id(todo_id)
+    def update_todo(self, todo_id: int, data: TodoUpdate, user: CurrentUser) -> Todo | None:
+        todo = self.get_todo(todo_id, user)
         if todo is None:
             return None
         values = data.model_dump(exclude_unset=True)
         return self.repository.update(todo, values)
 
-    def delete_todo(self, todo_id: int) -> bool:
-        todo = self.repository.get_by_id(todo_id)
+    def delete_todo(self, todo_id: int, user: CurrentUser) -> bool:
+        todo = self.get_todo(todo_id, user)
         if todo is None:
             return False
         self.repository.delete(todo)
         return True
 
-    def clear_todos(self) -> None:
-        self.repository.delete_all()
+    def clear_todos(self, user: CurrentUser) -> None:
+        self.repository.delete_by_owner(user.id)
