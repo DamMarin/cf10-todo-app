@@ -1,9 +1,11 @@
-from typing import Annotated
+from typing import Annotated, Any
 
-from fastapi import Depends
+import jwt
+from fastapi import Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_session
+from app.core.security import decode_token, oauth2_scheme
 from app.repositories.todo import TodoRepository
 from app.services.todo import TodoService
 
@@ -14,3 +16,17 @@ def get_todo_service(session: SessionDep ) -> TodoService:
     return TodoService(repository)
 
 TodoServiceDep = Annotated[TodoService, Depends(get_todo_service)]
+
+def verify_token(token: Annotated[str, Depends(oauth2_scheme)]) -> dict[str, Any]:
+    try:
+        return decode_token(token)
+    except jwt.PyJWKClientConnectionError as error:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="Keycloak is not available"
+        ) from error
+    except jwt.PyJWTError as error:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or expired token",
+            headers={"WWW-Authenticate": "Bearer"},
+        ) from error

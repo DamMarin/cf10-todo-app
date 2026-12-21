@@ -7,4 +7,7 @@ class Settings(BaseSettings):
 
     cors_origins: list[str] = ["http://localhost:5173"]
 
+    keycloak_issuer: str = "http://localhost:8080/realms/todo"
+    keycloak_certs_url: str = "http://localhost:8080/realms/todo/protocol/openid-connect/certs"
+
 settings = Settings()

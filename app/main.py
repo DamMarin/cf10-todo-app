@@ -3,7 +3,13 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
 from app.api.v1.router import api_router
-app = FastAPI(title="Todo API")
+app = FastAPI(
+    title="Todo API",
+    swagger_ui_init_oauth={
+        "clientId": "todo-app",
+        "usePkceWithAuthorizationCodeGrant": True,
+    },
+)
 
 app.add_middleware(
     CORSMiddleware,
