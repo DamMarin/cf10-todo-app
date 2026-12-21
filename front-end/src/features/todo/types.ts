@@ -20,3 +20,9 @@ export type TodoListProps = {
 export type TodoItemsProps = Omit<TodoListProps, "todos"> & {
     todo: Todo;
 }
+
+export type TodoEditFormProps = {
+    todo: Todo;
+    onSave: (text: string) => Promise<Boolean>;
+    onCancel: () => void;
+}
