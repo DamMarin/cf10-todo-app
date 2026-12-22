@@ -14,6 +14,7 @@ export const todoSchema = z.object({
     id: z.number().int(),
     text: z.string(),
     completed: z.boolean(),
+    owner_id: z.string(),
     created_at: z.iso.datetime({offset: true}),// 2026-12-18T14:55:23.747261Z
     updated_at: z.iso.datetime({offset: true})
 })
