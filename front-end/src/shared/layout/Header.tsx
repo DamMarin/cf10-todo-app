@@ -1,4 +1,5 @@
 import logo from '@/assets/logo.png';
+import {keycloak} from "@/shared/keycloak.ts";
 
 const Header = () => {
   return (
@@ -9,10 +10,13 @@ const Header = () => {
             <img src={logo} alt="" className="my-4 h-16"/>
           </a>
           <nav className="flex gap-4 text-white font-medium">
-            <a href="/" className="text-white hover:underline hover:underline-offset-4"
+            <span className="font-bold border  px-1" >{keycloak.tokenParsed?.preferred_username}</span>
+            <button 
+                className="cursor-pointer hover:underline hover:underline-offset-4"
+                onClick={() => keycloak.logout()}
             >
-              To-do App
-            </a>
+              Logout
+            </button>
           </nav>
         </div>
       </header>
