@@ -12,6 +12,7 @@
   "dependencies": {
     "@hookform/resolvers": "^7.0.25",
     "@tailwindcss/vite": "^4.3.5",
+    "keycloak-js": "^26.2.5",
     "lucide-react": "^1.95.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
