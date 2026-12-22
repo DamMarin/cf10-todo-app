@@ -3,6 +3,7 @@ import {useTodos} from "@/features/todo/hooks/useTodos.ts";
 import TodoList from "@/features/todo/TodoList.tsx";
 import TodoStats from "@/features/todo/TodoStats.tsx";
 import Button from "@/shared/ui/Button.tsx";
+import {canManage} from "@/features/todo/permissions.ts";
 
 const TodoApp = () => {
     const { todos, loading, error, addTodo, deleteTodo, editTodo, toggleTodo, clearAll } = useTodos()
@@ -12,7 +13,7 @@ const TodoApp = () => {
             <div className="max-w-sm mx-auto pb-12">
                 <h1 className="text-center text-2xl py-4">To-Do List</h1>
 
-                <TodoForm onAdd={addTodo}/>
+                { canManage() && <TodoForm onAdd={addTodo}/> }
 
                 {error && (
                     <div role="alert" className="text-cf-dark-red text-center text-sm">
