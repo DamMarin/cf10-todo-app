@@ -7,7 +7,7 @@ const IconButton =
         <>
             <button
                 type={type}
-                className={`opacity-80 hover:opacity-100 disabled:opacity-40 cursor-point ` + addClasses}
+                className={`opacity-80 hover:opacity-100 disabled:opacity-40 cursor-pointer ` + addClasses}
                 onClick={onClick}
                 disabled={disabled}
             >
