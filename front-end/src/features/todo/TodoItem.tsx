@@ -1,6 +1,6 @@
 import type { TodoItemsProps } from "@/features/todo/types.ts";
 import IconButton from "@/shared/ui/IconButton.tsx";
-import { Save, Square, SquareCheckBig, SquarePen, Trash } from "lucide-react";
+import { Square, SquareCheckBig, SquarePen, Trash } from "lucide-react";
 import { useState } from "react";
 import TodoEditForm from "@/features/todo/TodoEditForm.tsx";
 import { canChange } from "@/features/todo/permissions.ts";
