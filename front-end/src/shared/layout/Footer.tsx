@@ -1,5 +1,5 @@
 const Footer = () => {
-  const currentYear = new Date().getFullYear()
+  const currentYear = new Date().getFullYear();
   return (
     <>
       <footer className="bg-cf-dark-gray text-white">
@@ -8,7 +8,7 @@ const Footer = () => {
         </div>
       </footer>
     </>
-  )
-}
+  );
+};
 
 export default Footer;

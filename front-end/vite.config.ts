@@ -1,16 +1,16 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
-import {fileURLToPath} from "node:url";
+import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   devtools: {
-    apply: 'serve',
+    apply: "serve",
   },
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
-    }
-  }
-})
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+    },
+  },
+});

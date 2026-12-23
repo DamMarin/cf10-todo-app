@@ -1,15 +1,15 @@
-import type {Todo} from "@/features/todo/schemas.ts";
+import type { Todo } from "@/features/todo/schemas.ts";
 
 export type TodoFormProps = {
-    onAdd: (text: string) => Promise<boolean>
-}
+  onAdd: (text: string) => Promise<boolean>;
+};
 
 export type TodoListProps = {
-    todos: Todo[];
-    onToggle: (todo: Todo) => Promise<boolean>;
-    onEdit: (id: number, newText: string) => Promise<boolean>;
-    onDelete: (id: number) => Promise<boolean>
-}
+  todos: Todo[];
+  onToggle: (todo: Todo) => Promise<boolean>;
+  onEdit: (id: number, newText: string) => Promise<boolean>;
+  onDelete: (id: number) => Promise<boolean>;
+};
 
 // export type TodoItemsProps = {
 //     todo: Todo;
@@ -18,15 +18,15 @@ export type TodoListProps = {
 //     onDelete: (id: number) => Promise<Boolean>
 // }
 export type TodoItemsProps = Omit<TodoListProps, "todos"> & {
-    todo: Todo;
-}
+  todo: Todo;
+};
 
 export type TodoEditFormProps = {
-    todo: Todo;
-    onSave: (text: string) => Promise<boolean>;
-    onCancel: () => void;
-}
+  todo: Todo;
+  onSave: (text: string) => Promise<boolean>;
+  onCancel: () => void;
+};
 
 export type TodoStatsProps = {
-    todos: Todo[]
-}
+  todos: Todo[];
+};
