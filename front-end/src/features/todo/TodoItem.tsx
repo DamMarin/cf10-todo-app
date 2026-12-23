@@ -3,6 +3,7 @@ import IconButton from "@/shared/ui/IconButton.tsx";
 import {Save, Square, SquareCheckBig, SquarePen, Trash} from "lucide-react";
 import {useState} from "react";
 import TodoEditForm from "@/features/todo/TodoEditForm.tsx";
+import {canChange} from "@/features/todo/permissions.ts";
 
 const TodoItem = ({todo, onToggle, onEdit, onDelete}: TodoItemsProps) => {
 
@@ -27,7 +28,7 @@ const TodoItem = ({todo, onToggle, onEdit, onDelete}: TodoItemsProps) => {
                     <IconButton
                         icon={todo.completed ? <SquareCheckBig size={18} /> : <Square size={18} />}
                         onClick={() => onToggle(todo)}
-                        disabled={!todo}
+                        disabled={!canChange(todo)}
                         addClasses="text-green-600"
                     />
                     <span
@@ -35,20 +36,22 @@ const TodoItem = ({todo, onToggle, onEdit, onDelete}: TodoItemsProps) => {
                        {todo.text}
                     </span>
                 </div>
-                        <div className="flex gap-2">
-                    <IconButton
-                        icon={<SquarePen size={18} />}
-                        onClick={() => setIsEditing(true)}
-                        disabled={!todo}
-                        addClasses=""
-                    />
-                    <IconButton
-                        icon={<Trash size={18} />}
-                        onClick={() => onDelete(todo.id)}
-                        disabled={!todo}
-                        addClasses="text-cf-dark-red"
-                    />
-                </div>
+                { canChange(todo) && (
+                   <div className="flex gap-2">
+                        <IconButton
+                            icon={<SquarePen size={18} />}
+                            onClick={() => setIsEditing(true)}
+                            disabled={!todo}
+                            addClasses=""
+                        />
+                        <IconButton
+                            icon={<Trash size={18} />}
+                            onClick={() => onDelete(todo.id)}
+                            disabled={!todo}
+                            addClasses="text-cf-dark-red"
+                        />
+                    </div>
+                    )}
                     </>
                 )}
             </li>
